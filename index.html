@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoTech Solutions | Projeto Integrador — Soluções Industriais</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            floresta: '#086623',
+            inovacao: '#39D353',
+            azulprofundo: '#0A2D6B',
+            cinzaindustrial: '#E0E0E0'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    :root {
+      --verde-floresta: #086623;
+      --verde-inovacao: #39D353;
+      --azul-profundo: #0A2D6B;
+      --cinza-industrial: #E0E0E0;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      color: #0f172a;
+      scroll-behavior: smooth;
+    }
+
+    .hero-ecotech {
+      background:
+        radial-gradient(circle at 14% 22%, rgba(57, 211, 83, 0.28), transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(8, 102, 35, 0.42), transparent 46%),
+        radial-gradient(circle at 75% 88%, rgba(10, 45, 107, 0.55), transparent 50%),
+        linear-gradient(135deg, #04162b 0%, #0A2D6B 52%, #062814 100%);
+    }
+
+    .grad-titulo {
+      background: linear-gradient(90deg, #ffffff 0%, #39D353 58%, #86efac 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card-interativo {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-interativo:hover {
+      transform: translateY(-4px);
+    }
+
+    .card-interativo.ativo {
+      box-shadow: 0 20px 38px -12px rgba(10, 45, 107, 0.28);
+      transform: translateY(-4px) scale(1.01);
+    }
+
+    .filtro-btn.ativo {
+      background: linear-gradient(135deg, #086623 0%, #0A2D6B 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 8px 20px -6px rgba(10, 45, 107, 0.45);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .hero-ecotech {
+        background: #0A2D6B !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .card-interativo {
+        break-inside: avoid;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#39D353] selection:text-slate-950">
+
+  <!-- Barra de Navegação Superior -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#041426]/95 border-b border-white/10 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#topo" class="flex items-center gap-3 min-w-0">
+        <!-- Emblema SVG: Folha Estilizada + Engrenagem -->
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M36 6L38.5 12.2C40.7 12.8 42.8 13.7 44.7 14.9L50.8 12.1L54.8 16.1L52 22.2C53.2 24.1 54.1 26.2 54.7 28.4L61 30.9V36.5L54.7 39C54.1 41.2 53.2 43.3 52 45.2L54.8 51.3L50.8 55.3L44.7 52.5C42.8 53.7 40.7 54.6 38.5 55.2L36 61.5H30.4L27.9 55.2C25.7 54.6 23.6 53.7 21.7 52.5L15.6 55.3L11.6 51.3L14.4 45.2C13.2 43.3 12.3 41.2 11.7 39L5.4 36.5V30.9L11.7 28.4C12.3 26.2 13.2 24.1 14.4 22.2L11.6 16.1L15.6 12.1L21.7 14.9C23.6 13.7 25.7 12.8 27.9 12.2L30.4 6H36Z" fill="#086623"/>
+          <circle cx="33.2" cy="33.7" r="14.5" fill="#0A2D6B" stroke="#39D353" stroke-width="2.5"/>
+          <path d="M22 44C22 29.5 31.5 21 44 20C43 32.5 34.5 44 22 44Z" fill="#39D353"/>
+          <path d="M24 42C29 36 34.5 31.5 41 27.5" stroke="#0A2D6B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+        <span class="truncate font-extrabold text-white tracking-tight text-sm sm:text-base">
+          Eco<span class="text-[#39D353]">Tech</span> <span class="font-semibold text-[#E0E0E0]">Solutions</span>
+        </span>
+      </a>
+
+      <nav class="hidden xl:flex items-center gap-5 text-xs font-semibold text-[#E0E0E0]">
+        <a href="#identificacao" class="hover:text-[#39D353] transition-colors">1. Identificação</a>
+        <a href="#identidade" class="hover:text-[#39D353] transition-colors">2. Paleta</a>
+        <a href="#mvv" class="hover:text-[#39D353] transition-colors">3. Missão, Visão e Valores</a>
+        <a href="#descritivo" class="hover:text-[#39D353] transition-colors">4. Descritivo</a>
+        <a href="#servicos" class="hover:text-[#39D353] transition-colors">5. Serviços</a>
+        <a href="#diferenciais" class="hover:text-[#39D353] transition-colors">6. Diferenciais</a>
+        <a href="#suzano" class="hover:text-[#39D353] transition-colors">7. Suzano</a>
+        <a href="#seguranca" class="hover:text-[#39D353] transition-colors">8. Segurança</a>
+        <a href="#slogan" class="hover:text-[#39D353] transition-colors">9. Slogan</a>
+        <a href="#conclusao" class="hover:text-[#39D353] transition-colors">10. Conclusão</a>
+        <a href="#academico" class="hover:text-[#39D353] transition-colors">11. Académico</a>
+      </nav>
+
+      <button
+        type="button"
+        onclick="window.print()"
+        class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#39D353] hover:bg-[#4ce366] text-slate-950 shadow-md transition cursor-pointer shrink-0"
+      >
+        Imprimir / PDF
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Principal -->
+  <section id="topo" class="hero-ecotech text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7">
+          <div class="inline-flex flex-wrap items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-[#39D353]/40 text-xs sm:text-sm font-bold tracking-wide mb-6">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#39D353] animate-pulse"></span>
+            <span class="text-[#39D353]">PROJETO INTEGRADOR</span>
+            <span class="text-[#E0E0E0]">| Apresentação de empresa fictícia fornecedora de soluções industriais</span>
+          </div>
+
+          <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+            <span class="text-white">Eco</span><span class="grad-titulo">Tech</span>
+            <span class="block text-2xl sm:text-4xl font-extrabold tracking-[0.2em] text-[#E0E0E0] mt-2">
+              S O L U T I O N S
+            </span>
+          </h1>
+
+          <p class="mt-5 text-lg sm:text-xl italic font-medium text-[#39D353] border-l-4 border-[#39D353] pl-4">
+            “Inovação que impulsiona um futuro sustentável.”
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-3 text-xs sm:text-sm font-semibold">
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#086623]/80 border border-[#39D353]/40 text-white">
+              <strong>Empresa:</strong> EcoTech Solutions
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-[#0A2D6B]/90 border border-sky-400/30 text-[#E0E0E0]">
+              <strong>Segmento:</strong> tecnologia, manutenção e sustentabilidade industrial
+            </span>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-3 no-print">
+            <a href="#identificacao" class="px-5 py-2.5 rounded-xl bg-[#39D353] hover:bg-[#4ce366] text-slate-950 font-extrabold text-sm transition shadow-lg">
+              Explorar Projeto
+            </a>
+            <a href="#servicos" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-sm transition">
+              Ver Serviços (5.1 – 5.5)
+            </a>
+            <a href="#academico" class="px-5 py-2.5 rounded-xl bg-[#086623] hover:bg-[#0a7e2c] border border-[#39D353]/40 text-white font-bold text-sm transition">
+              Ficha Académica
+            </a>
+          </div>
+        </div>
+
+        <!-- Cartão Visual da Marca Conceitual -->
+        <div class="lg:col-span-5">
+          <div class="rounded-3xl bg-[#041426]/90 border-2 border-[#39D353]/50 p-7 sm:p-8 shadow-2xl">
+            <div class="text-xs font-extrabold uppercase tracking-widest text-[#39D353] mb-4">
+              Logotipo conceitual da EcoTech Solutions
+            </div>
+
+            <div class="flex items-center gap-5 py-4 border-y border-white/10">
+              <svg class="w-20 h-20 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Símbolo EcoTech Solutions com folha e engrenagem">
+                <path d="M66 10L70.5 21.5C74.5 22.6 78.3 24.2 81.8 26.4L93 21.2L100.4 28.6L95.2 39.8C97.4 43.3 99 47.1 100.1 51.1L111.6 55.6V66.4L100.1 70.9C99 74.9 97.4 78.7 95.2 82.2L100.4 93.4L93 100.8L81.8 95.6C78.3 97.8 74.5 99.4 70.5 100.5L66 112H55.2L50.7 100.5C46.7 99.4 42.9 97.8 39.4 95.6L28.2 100.8L20.8 93.4L26 82.2C23.8 78.7 22.2 74.9 21.1 70.9L9.6 66.4V55.6L21.1 51.1C22.2 47.1 23.8 43.3 26 39.8L20.8 28.6L28.2 21.2L39.4 26.4C42.9 24.2 46.7 22.6 50.7 21.5L55.2 10H66Z" fill="#086623"/>
+                <circle cx="60.6" cy="61" r="28" fill="#0A2D6B" stroke="#39D353" stroke-width="4"/>
+                <path d="M37 82C37 53 56.5 36 82 34C80 59.5 62.5 82 37 82Z" fill="#39D353"/>
+                <path d="M41 78C51.5 65.5 62.5 56 76 47.5" stroke="#0A2D6B" stroke-width="4" stroke-linecap="round"/>
+                <path d="M47 80C55 71 63.5 64 73 58" stroke="#086623" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <div class="text-3xl sm:text-4xl font-extrabold italic tracking-tight leading-none">
+                  <span class="text-white">Eco</span><span class="text-[#39D353]">Tech</span>
+                </div>
+                <div class="text-sm sm:text-base font-bold italic tracking-[0.28em] text-[#E0E0E0] mt-2">
+                  SOLUTIONS
+                </div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm italic text-[#E0E0E0]">
+              “Inovação que impulsiona um futuro sustentável.”
+            </p>
+            <div class="mt-3 h-1 w-36 rounded-full bg-gradient-to-r from-[#39D353] to-[#086623]"></div>
+            <p class="mt-4 text-xs text-slate-300 leading-relaxed">
+              Símbolo que une folha estilizada e engrenagem, representando o equilíbrio entre sustentabilidade, engenharia e produtividade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aviso Académico de Destaque -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 -mt-6 relative z-20">
+    <div class="rounded-2xl bg-[#0A2D6B] text-white border-2 border-[#39D353]/60 px-5 py-4 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm leading-relaxed">
+        <strong class="text-[#39D353] uppercase tracking-wider mr-1.5">Aviso Académico:</strong>
+        A EcoTech Solutions é uma organização fictícia criada para fins acadêmicos. O projeto não representa uma parceria, contrato, autorização ou vínculo comercial real com a Suzano, nem utiliza sua marca como identidade da empresa.
+      </div>
+      <span class="px-3 py-1 rounded-full bg-[#086623] text-[#39D353] font-extrabold text-xs uppercase tracking-wider shrink-0 self-start sm:self-center">
+        Fins Académicos
+      </span>
+    </div>
+  </div>
+
+  <!-- 1. Identificação da empresa -->
+  <section id="identificacao" class="max-w-7xl mx-auto px-4 sm:px-6 pt-14 pb-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#0A2D6B] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        1
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        1. Identificação da empresa
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-2xl bg-white border-2 border-[#086623]/30 p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#086623]/15 text-[#086623]">
+          Nome empresarial
+        </span>
+        <p class="mt-3 text-lg font-extrabold text-slate-900">
+          EcoTech Solutions (empresa fictícia)
+        </p>
+        <p class="mt-2 text-sm text-slate-600">
+          Segmento principal de atuação: <strong class="text-slate-900">tecnologia, manutenção e sustentabilidade industrial</strong>.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#0A2D6B]/30 p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0A2D6B]/15 text-[#0A2D6B]">
+          Segmento
+        </span>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+          Prestação de serviços técnicos e soluções integradas para operações industriais.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#39D353]/40 p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#39D353]/20 text-[#086623]">
+          Público-alvo
+        </span>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+          Indústrias de papel e celulose, com foco em unidades e operações que possam demandar apoio em manutenção, automação, eficiência energética e gestão ambiental.
+        </p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#0A2D6B]/30 p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-[#0A2D6B]/15 text-[#0A2D6B]">
+          Proposta de posicionamento
+        </span>
+        <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+          Atuar como fornecedora independente, preparada para apoiar empresas como a Suzano na busca por processos mais seguros, eficientes e sustentáveis.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Identidade visual e paleta de cores -->
+  <section id="identidade" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#086623] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        2
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        2. Identidade visual e paleta de cores
+      </h2>
+    </div>
+
+    <div class="rounded-3xl bg-white border border-[#E0E0E0] p-6 sm:p-8 shadow-lg mb-8">
+      <p class="text-slate-700 text-base leading-relaxed">
+        A identidade visual combina referências à natureza e à tecnologia industrial. O símbolo proposto une uma folha estilizada a uma engrenagem, representando o equilíbrio entre sustentabilidade, engenharia e produtividade. A tipografia é moderna, de fácil leitura, e prioriza uma aparência profissional.
+      </p>
+    </div>
+
+    <!-- Swatches Visuais + Tabela Oficial -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+      <div class="rounded-2xl bg-white border border-[#E0E0E0] overflow-hidden shadow-md">
+        <div class="h-24 bg-[#086623] flex items-end p-3">
+          <span class="px-2.5 py-0.5 rounded bg-black/35 text-white font-mono text-xs font-bold">#086623</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-extrabold text-[#086623] text-base">Verde floresta</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-700">Sustentabilidade, confiança e responsabilidade ambiental.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-[#E0E0E0] overflow-hidden shadow-md">
+        <div class="h-24 bg-[#39D353] flex items-end p-3">
+          <span class="px-2.5 py-0.5 rounded bg-slate-950/80 text-[#39D353] font-mono text-xs font-bold">#39D353</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-extrabold text-[#086623] text-base">Verde inovação</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-700">Tecnologia, crescimento, energia e melhoria contínua.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-[#E0E0E0] overflow-hidden shadow-md">
+        <div class="h-24 bg-[#0A2D6B] flex items-end p-3">
+          <span class="px-2.5 py-0.5 rounded bg-white/15 text-white font-mono text-xs font-bold">#0A2D6B</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-extrabold text-[#0A2D6B] text-base">Azul profundo</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-700">Segurança, precisão técnica e credibilidade.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white border border-[#E0E0E0] overflow-hidden shadow-md">
+        <div class="h-24 bg-[#E0E0E0] flex items-end p-3">
+          <span class="px-2.5 py-0.5 rounded bg-slate-900 text-white font-mono text-xs font-bold">#E0E0E0</span>
+        </div>
+        <div class="p-4">
+          <h3 class="font-extrabold text-slate-800 text-base">Cinza industrial</h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-700">Neutralidade, equilíbrio e referência ao ambiente industrial.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="overflow-x-auto rounded-2xl bg-white border border-[#E0E0E0] shadow-md">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-[#0A2D6B] text-white text-xs sm:text-sm uppercase tracking-wider">
+            <th class="py-3.5 px-5">Cor</th>
+            <th class="py-3.5 px-5">Código</th>
+            <th class="py-3.5 px-5">Significado</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[#E0E0E0] text-sm">
+          <tr class="hover:bg-emerald-50/50">
+            <td class="py-3.5 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#086623] inline-block shrink-0"></span>
+              Verde floresta
+            </td>
+            <td class="py-3.5 px-5 font-mono font-semibold text-[#086623]">#086623</td>
+            <td class="py-3.5 px-5 text-slate-700">Sustentabilidade, confiança e responsabilidade ambiental.</td>
+          </tr>
+          <tr class="hover:bg-emerald-50/50">
+            <td class="py-3.5 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#39D353] inline-block shrink-0 border border-slate-300"></span>
+              Verde inovação
+            </td>
+            <td class="py-3.5 px-5 font-mono font-semibold text-[#086623]">#39D353</td>
+            <td class="py-3.5 px-5 text-slate-700">Tecnologia, crescimento, energia e melhoria contínua.</td>
+          </tr>
+          <tr class="hover:bg-blue-50/50">
+            <td class="py-3.5 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#0A2D6B] inline-block shrink-0"></span>
+              Azul profundo
+            </td>
+            <td class="py-3.5 px-5 font-mono font-semibold text-[#0A2D6B]">#0A2D6B</td>
+            <td class="py-3.5 px-5 text-slate-700">Segurança, precisão técnica e credibilidade.</td>
+          </tr>
+          <tr class="hover:bg-slate-100/70">
+            <td class="py-3.5 px-5 font-bold text-slate-900 flex items-center gap-2.5">
+              <span class="w-4 h-4 rounded-full bg-[#E0E0E0] inline-block shrink-0 border border-slate-400"></span>
+              Cinza industrial
+            </td>
+            <td class="py-3.5 px-5 font-mono font-semibold text-slate-700">#E0E0E0</td>
+            <td class="py-3.5 px-5 text-slate-700">Neutralidade, equilíbrio e referência ao ambiente industrial.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. Missão, visão e valores -->
+  <section id="mvv" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#0A2D6B] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        3
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        3. Missão, visão e valores
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+      <article class="rounded-3xl bg-white border-2 border-[#086623]/40 overflow-hidden shadow-lg">
+        <div class="h-2.5 bg-gradient-to-r from-[#086623] to-[#39D353]"></div>
+        <div class="p-6 sm:p-8">
+          <span class="px-3 py-1 rounded-full bg-[#086623] text-white text-xs font-extrabold uppercase tracking-wider">
+            Missão
+          </span>
+          <h3 class="mt-4 text-xl font-extrabold text-[#086623]">Missão</h3>
+          <p class="mt-3 text-slate-700 text-base leading-relaxed">
+            Oferecer soluções técnicas e sustentáveis que contribuam para a segurança, a eficiência e a continuidade das operações industriais, combinando conhecimento especializado, inovação e responsabilidade ambiental.
+          </p>
+        </div>
+      </article>
+
+      <article class="rounded-3xl bg-white border-2 border-[#0A2D6B]/40 overflow-hidden shadow-lg">
+        <div class="h-2.5 bg-gradient-to-r from-[#0A2D6B] via-sky-600 to-[#39D353]"></div>
+        <div class="p-6 sm:p-8">
+          <span class="px-3 py-1 rounded-full bg-[#0A2D6B] text-white text-xs font-extrabold uppercase tracking-wider">
+            Visão
+          </span>
+          <h3 class="mt-4 text-xl font-extrabold text-[#0A2D6B]">Visão</h3>
+          <p class="mt-3 text-slate-700 text-base leading-relaxed">
+            Ser reconhecida como uma empresa de referência no fornecimento de serviços industriais integrados para os setores de papel e celulose, destacando-se pela qualidade, confiabilidade, inovação e compromisso com a sustentabilidade.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <!-- Valores Interativos -->
+    <div class="rounded-3xl bg-white border border-[#E0E0E0] p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[#0A2D6B]">Valores</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Clique num valor para destacar ou filtre por eixo temático.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2 no-print" role="group" aria-label="Filtrar valores">
+          <button type="button" data-valor-filtro="todos" class="filtro-btn ativo px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 transition cursor-pointer">
+            Todos (6)
+          </button>
+          <button type="button" data-valor-filtro="seguranca-sust" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-[#086623] transition cursor-pointer">
+            Segurança &amp; Sustentabilidade
+          </button>
+          <button type="button" data-valor-filtro="qualidade-inovacao" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-[#0A2D6B] transition cursor-pointer">
+            Qualidade &amp; Inovação
+          </button>
+          <button type="button" data-valor-filtro="etica-colab" class="filtro-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-300 bg-white text-slate-700 hover:border-[#39D353] transition cursor-pointer">
+            Ética &amp; Colaboração
+          </button>
+        </div>
+      </div>
+
+      <div id="grid-valores" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div data-eixo="seguranca-sust" onclick="destacarCard(this)" class="card-interativo cursor-pointer rounded-2xl border-2 border-[#086623]/35 bg-emerald-50/40 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#086623] text-white font-extrabold text-sm flex items-center justify-center">1</span>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#086623]/15 text-[#086623]">Prioridade</span>
+          </div>
+          <h4 class="font-extrabold text-[#086623] text-base">Segurança em primeiro lugar:</h4>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">prevenir riscos e proteger pessoas, instalações e meio ambiente.</p>
+        </div>
+
+        <div data-eixo="seguranca-sust" onclick="destacarCard(this)" class="card-interativo cursor-pointer rounded-2xl border-2 border-[#39D353]/50 bg-lime-50/40 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#39D353] text-slate-950 font-extrabold text-sm flex items-center justify-center">2</span>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#39D353]/25 text-[#086623]">Ambiental</span>
+          </div>
+          <h4 class="font-extrabold text-[#086623] text-base">Sustentabilidade:</h4>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">utilizar recursos de forma responsável e buscar a redução de desperdícios.</p>
+        </div>
+
+        <div data-eixo="etica-colab" onclick="destacarCard(this)" class="card-interativo cursor-pointer rounded-2xl border-2 border-[#0A2D6B]/35 bg-blue-50/40 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#0A2D6B] text-white font-extrabold text-sm flex items-center justify-center">3</span>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#0A2D6B]/15 text-[#0A2D6B]">Integridade</span>
+          </div>
+          <h4 class="font-extrabold text-[#0A2D6B] text-base">Ética e transparência:</h4>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">manter relações profissionais honestas e comunicação clara.</p>
+        </div>
+
+        <div data-eixo="qualidade-inovacao" onclick="destacarCard(this)" class="card-interativo cursor-pointer rounded-2xl border-2 border-[#0A2D6B]/35 bg-sky-50/40 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#0A2D6B] text-white font-extrabold text-sm flex items-center justify-center">4</span>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#0A2D6B]/15 text-[#0A2D6B]">Padrões</span>
+          </div>
+          <h4 class="font-extrabold text-[#0A2D6B] text-base">Qualidade:</h4>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">cumprir requisitos técnicos, padrões e prazos acordados.</p>
+        </div>
+
+        <div data-eixo="qualidade-inovacao" onclick="destacarCard(this)" class="card-interativo cursor-pointer rounded-2xl border-2 border-[#39D353]/50 bg-emerald-50/40 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#086623] text-[#39D353] font-extrabold text-sm flex items-center justify-center">5</span>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#39D353]/25 text-[#086623]">Tecnologia</span>
+          </div>
+          <h4 class="font-extrabold text-[#086623] text-base">Inovação:</h4>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">aplicar tecnologia e melhoria contínua para resolver desafios reais.</p>
+        </div>
+
+        <div data-eixo="etica-colab" onclick="destacarCard(this)" class="card-interativo cursor-pointer rounded-2xl border-2 border-[#086623]/35 bg-slate-100/70 p-5">
+          <div class="flex items-center justify-between mb-3">
+            <span class="w-8 h-8 rounded-lg bg-[#0A2D6B] text-[#39D353] font-extrabold text-sm flex items-center justify-center">6</span>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded bg-[#0A2D6B]/15 text-[#0A2D6B]">Equipa</span>
+          </div>
+          <h4 class="font-extrabold text-[#0A2D6B] text-base">Colaboração:</h4>
+          <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">trabalhar em conjunto com equipes e clientes, respeitando procedimentos e responsabilidades.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Descritivo geral e apresentação da empresa -->
+  <section id="descritivo" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#086623] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        4
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        4. Descritivo geral e apresentação da empresa
+      </h2>
+    </div>
+
+    <div class="rounded-3xl bg-white border border-[#E0E0E0] p-6 sm:p-8 shadow-lg space-y-5 text-slate-700 text-sm sm:text-base leading-relaxed">
+      <p>
+        A EcoTech Solutions é uma empresa fictícia de serviços industriais concebida para atender demandas de organizações que operam em ambientes produtivos complexos, especialmente no segmento de papel e celulose. Seu modelo de atuação é baseado na integração entre manutenção, automação, acompanhamento de indicadores e práticas de sustentabilidade.
+      </p>
+      <p>
+        A indústria de papel e celulose depende de equipamentos, sistemas de transporte, motores, bombas, tubulações, painéis elétricos, instrumentos de controle e processos contínuos. A disponibilidade desses recursos influencia diretamente a produtividade, a qualidade do produto, o consumo de energia e a segurança operacional. Por isso, a EcoTech propõe serviços que ajudam a identificar oportunidades de melhoria, reduzir falhas não planejadas e apoiar a gestão técnica das instalações.
+      </p>
+      <p>
+        A empresa teria uma estrutura formada por profissionais de engenharia, técnicos de manutenção, especialistas em automação, analistas ambientais e equipes administrativas. Cada atividade seria planejada conforme o escopo contratado, com definição de responsáveis, cronograma, análise preliminar de riscos, documentação técnica e critérios de aceitação.
+      </p>
+      <p>
+        O atendimento seria realizado de maneira consultiva e colaborativa. Antes de iniciar um serviço, a equipe levantaria as necessidades do cliente, avaliaria as condições do local e verificaria os procedimentos internos aplicáveis. A execução dependeria de autorização formal, integração de segurança, capacitação exigida e cumprimento das normas e regras da unidade industrial.
+      </p>
+      <p>
+        A EcoTech também daria importância à rastreabilidade. Relatórios de inspeção, registros de manutenção, medições, evidências de execução e recomendações seriam organizados para facilitar auditorias, planejamento e tomada de decisão. Informações operacionais do cliente seriam tratadas com confidencialidade e utilizadas somente para a finalidade autorizada.
+      </p>
+      <p>
+        No contexto de uma possível prestação de serviços à Suzano, a empresa buscaria contribuir para objetivos como confiabilidade dos ativos, eficiência energética, redução de desperdícios, controle ambiental e melhoria contínua. Qualquer contratação real dependeria de processo de qualificação, avaliação técnica, requisitos legais, homologação e negociação formal com a contratante.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Serviços oferecidos -->
+  <section id="servicos" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#0A2D6B] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        5
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        5. Serviços oferecidos
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="rounded-2xl bg-white border-t-4 border-[#086623] border-x border-b border-[#E0E0E0] p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#086623]">Serviço 5.1</span>
+        <h3 class="mt-2 text-lg font-extrabold text-[#0A2D6B]">
+          5.1 Manutenção industrial preventiva e preditiva
+        </h3>
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+          Planejamento e apoio à manutenção de equipamentos industriais, com inspeções programadas, análise de condições, acompanhamento de vibração e temperatura quando aplicável, organização de históricos e emissão de relatórios. O objetivo é apoiar a identificação antecipada de anomalias e reduzir intervenções emergenciais. As atividades seriam executadas por profissionais habilitados e conforme procedimentos aprovados pelo cliente.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-white border-t-4 border-[#0A2D6B] border-x border-b border-[#E0E0E0] p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B]">Serviço 5.2</span>
+        <h3 class="mt-2 text-lg font-extrabold text-[#0A2D6B]">
+          5.2 Automação e monitoramento de processos
+        </h3>
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+          Avaliação e apoio técnico em sistemas de instrumentação, sensores, painéis e supervisão industrial. O serviço pode incluir levantamento de necessidades, documentação, testes autorizados e sugestões de melhoria para monitorar variáveis de processo e facilitar a visualização de indicadores. Alterações em sistemas de controle somente ocorreriam com aprovação e gestão de mudanças do cliente.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-white border-t-4 border-[#39D353] border-x border-b border-[#E0E0E0] p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#086623]">Serviço 5.3</span>
+        <h3 class="mt-2 text-lg font-extrabold text-[#0A2D6B]">
+          5.3 Eficiência energética e utilidades industriais
+        </h3>
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+          Diagnóstico de oportunidades para melhorar o uso de energia elétrica e utilidades, como ar comprimido, bombas e sistemas auxiliares. A equipe analisaria dados disponibilizados pelo cliente, identificaria possíveis perdas e apresentaria recomendações técnicas com estimativas de benefícios, priorização e indicadores para acompanhamento.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-white border-t-4 border-[#086623] border-x border-b border-[#E0E0E0] p-6 shadow-md">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#086623]">Serviço 5.4</span>
+        <h3 class="mt-2 text-lg font-extrabold text-[#0A2D6B]">
+          5.4 Gestão ambiental e redução de resíduos
+        </h3>
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+          Apoio ao levantamento de aspectos e impactos ambientais, organização de indicadores, identificação de oportunidades de redução, segregação e destinação adequada de resíduos e elaboração de relatórios. O serviço busca fortalecer a prevenção da poluição, o uso responsável de recursos e o atendimento aos requisitos ambientais aplicáveis, sem substituir as responsabilidades legais do cliente.
+        </p>
+      </article>
+
+      <article class="rounded-2xl bg-white border-t-4 border-[#0A2D6B] border-x border-b border-[#E0E0E0] p-6 shadow-md md:col-span-2 lg:col-span-2">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B]">Serviço 5.5</span>
+        <h3 class="mt-2 text-lg font-extrabold text-[#0A2D6B]">
+          5.5 Inspeção técnica e integridade de equipamentos
+        </h3>
+        <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+          Inspeções visuais e verificações técnicas dentro das competências e qualificações da equipe, com registro de condições observadas, classificação de prioridades e recomendações de acompanhamento. Ensaios especializados ou atividades regulamentadas seriam realizados somente por profissionais devidamente habilitados e quando previstos no escopo contratado.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Diferenciais competitivos -->
+  <section id="diferenciais" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#086623] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        6
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        6. Diferenciais competitivos
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="rounded-2xl bg-white border-2 border-[#086623]/30 p-5 shadow-md">
+        <h3 class="font-extrabold text-[#086623] text-base">Visão integrada:</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">considera manutenção, produção, segurança, energia e meio ambiente.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#0A2D6B]/30 p-5 shadow-md">
+        <h3 class="font-extrabold text-[#0A2D6B] text-base">Decisões baseadas em dados:</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">utiliza indicadores e registros para orientar prioridades.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#39D353]/50 p-5 shadow-md">
+        <h3 class="font-extrabold text-[#086623] text-base">Atendimento planejado:</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">define escopo, cronograma, responsáveis e critérios de entrega.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#0A2D6B]/30 p-5 shadow-md">
+        <h3 class="font-extrabold text-[#0A2D6B] text-base">Cultura de segurança:</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">respeita as regras de acesso, permissões de trabalho e procedimentos do cliente.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#086623]/30 p-5 shadow-md">
+        <h3 class="font-extrabold text-[#086623] text-base">Relatórios claros:</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">entrega documentação organizada, recomendações e histórico das atividades.</p>
+      </div>
+
+      <div class="rounded-2xl bg-white border-2 border-[#39D353]/50 p-5 shadow-md">
+        <h3 class="font-extrabold text-[#0A2D6B] text-base">Flexibilidade:</h3>
+        <p class="mt-1.5 text-sm text-slate-700 leading-relaxed">adapta a proposta às necessidades e aos requisitos de cada unidade industrial.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Como a empresa atenderia às necessidades da Suzano -->
+  <section id="suzano" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#0A2D6B] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        7
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        7. Como a empresa atenderia às necessidades da Suzano
+      </h2>
+    </div>
+
+    <div class="rounded-3xl bg-white border border-[#E0E0E0] p-6 sm:p-8 shadow-lg space-y-6">
+      <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+        A EcoTech Solutions foi pensada para atuar como fornecedora potencial de serviços complementares à operação industrial da Suzano. Sua contribuição estaria relacionada a apoiar a disponibilidade dos equipamentos, o acompanhamento de processos, o uso eficiente de recursos e a gestão ambiental. A empresa não presumiria acesso a instalações ou dados: todas as atividades dependeriam de solicitação, autorização e integração aos padrões da contratante.
+      </p>
+
+      <div>
+        <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#086623] mb-4">
+          Fluxo de atendimento exemplificado
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+          <div class="rounded-2xl bg-[#0A2D6B] text-white p-4">
+            <div class="text-xs font-extrabold text-[#39D353]">Etapa 01</div>
+            <div class="mt-1 text-sm font-bold leading-snug">Receber demanda formal</div>
+          </div>
+          <div class="rounded-2xl bg-[#086623] text-white p-4">
+            <div class="text-xs font-extrabold text-[#39D353]">Etapa 02</div>
+            <div class="mt-1 text-sm font-bold leading-snug">Realizar reunião de alinhamento</div>
+          </div>
+          <div class="rounded-2xl bg-[#0A2D6B] text-white p-4">
+            <div class="text-xs font-extrabold text-[#39D353]">Etapa 03</div>
+            <div class="mt-1 text-sm font-bold leading-snug">Preparar proposta técnica e comercial</div>
+          </div>
+          <div class="rounded-2xl bg-[#086623] text-white p-4">
+            <div class="text-xs font-extrabold text-[#39D353]">Etapa 04</div>
+            <div class="mt-1 text-sm font-bold leading-snug">Validar requisitos de segurança e qualificação</div>
+          </div>
+          <div class="rounded-2xl bg-[#0A2D6B] text-white p-4">
+            <div class="text-xs font-extrabold text-[#39D353]">Etapa 05</div>
+            <div class="mt-1 text-sm font-bold leading-snug">Executar o serviço autorizado</div>
+          </div>
+          <div class="rounded-2xl bg-[#086623] text-white p-4">
+            <div class="text-xs font-extrabold text-[#39D353]">Etapa 06</div>
+            <div class="mt-1 text-sm font-bold leading-snug">Entregar relatório final com resultados e oportunidades de melhoria</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Compromisso com segurança e responsabilidade -->
+  <section id="seguranca" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#086623] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        8
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        8. Compromisso com segurança e responsabilidade
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-3xl bg-white border-2 border-[#0A2D6B]/35 p-6 sm:p-8 shadow-md">
+        <span class="px-3 py-1 rounded-full bg-[#0A2D6B] text-white text-xs font-extrabold uppercase tracking-wider">
+          Segurança Operacional
+        </span>
+        <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+          A empresa considera a segurança uma condição indispensável para qualquer atividade industrial. Antes de executar serviços, deverá cumprir os treinamentos, integrações, permissões, análises de risco, uso de equipamentos de proteção e demais exigências definidas pelo cliente e pela legislação. Também deverá respeitar os limites de sua competência técnica e não realizar intervenções sem autorização.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-white border-2 border-[#086623]/35 p-6 sm:p-8 shadow-md">
+        <span class="px-3 py-1 rounded-full bg-[#086623] text-[#39D353] text-xs font-extrabold uppercase tracking-wider">
+          Dimensão Ambiental
+        </span>
+        <p class="mt-4 text-sm sm:text-base text-slate-700 leading-relaxed">
+          Na dimensão ambiental, a EcoTech priorizaria prevenção de impactos, organização de resíduos, redução de desperdícios e melhoria do desempenho energético. Os resultados seriam acompanhados por indicadores acordados com o cliente, evitando promessas sem medição ou comprovação.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Slogan e posicionamento -->
+  <section id="slogan" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#0A2D6B] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        9
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        9. Slogan e posicionamento
+      </h2>
+    </div>
+
+    <div class="rounded-3xl hero-ecotech text-white p-8 sm:p-10 shadow-xl border border-[#39D353]/40">
+      <p class="text-2xl sm:text-4xl font-extrabold italic text-[#39D353]">
+        “Inovação que impulsiona um futuro sustentável.”
+      </p>
+      <p class="mt-4 text-[#E0E0E0] text-sm sm:text-base leading-relaxed max-w-4xl">
+        O slogan expressa a proposta central da EcoTech: aplicar conhecimento técnico e tecnologia para melhorar o desempenho industrial, considerando também a responsabilidade ambiental e o futuro.
+      </p>
+    </div>
+  </section>
+
+  <!-- 10. Considerações finais -->
+  <section id="conclusao" class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#086623] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        10
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        10. Considerações finais
+      </h2>
+    </div>
+
+    <div class="rounded-3xl bg-white border border-[#E0E0E0] p-6 sm:p-8 shadow-lg">
+      <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+        A EcoTech Solutions apresenta uma proposta de empresa prestadora de serviços alinhada a desafios comuns do setor industrial e de papel e celulose. Por meio de manutenção, automação, eficiência energética, gestão ambiental e inspeção técnica, a organização pretende contribuir para operações mais confiáveis, eficientes e sustentáveis. O projeto demonstra como uma empresa fornecedora pode estruturar sua identidade, seus objetivos e seu portfólio para atender às necessidades de uma indústria de grande porte, sempre respeitando os processos de contratação, segurança e qualidade.
+      </p>
+    </div>
+  </section>
+
+  <!-- 11. Identificação acadêmica -->
+  <section id="academico" class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16">
+    <div class="flex items-center gap-3 mb-6">
+      <span class="w-10 h-10 rounded-xl bg-[#0A2D6B] text-[#39D353] font-extrabold text-base flex items-center justify-center shadow">
+        11
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-[#0A2D6B] tracking-tight">
+        11. Identificação acadêmica
+      </h2>
+    </div>
+
+    <div class="rounded-3xl bg-white border-2 border-[#0A2D6B]/30 p-6 sm:p-8 shadow-lg">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-[#E0E0E0]">
+        <h3 class="text-lg font-extrabold text-[#086623]">
+          Projeto Integrador – Criação de empresa fictícia
+        </h3>
+        <button
+          type="button"
+          onclick="limparCamposAcademicos()"
+          class="no-print text-xs font-bold px-3 py-1.5 rounded-lg bg-[#E0E0E0] hover:bg-slate-300 text-slate-800 transition cursor-pointer"
+        >
+          Limpar campos
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label for="campo-aluno" class="block text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B] mb-1.5">
+            Aluno(a):
+          </label>
+          <input
+            id="campo-aluno"
+            type="text"
+            placeholder="______________________________________________"
+            class="w-full rounded-xl border border-slate-300 focus:border-[#086623] focus:ring-2 focus:ring-[#39D353]/40 px-4 py-2.5 text-sm text-slate-900 outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="campo-turma" class="block text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B] mb-1.5">
+            Turma:
+          </label>
+          <input
+            id="campo-turma"
+            type="text"
+            placeholder="____________________"
+            class="w-full rounded-xl border border-slate-300 focus:border-[#086623] focus:ring-2 focus:ring-[#39D353]/40 px-4 py-2.5 text-sm text-slate-900 outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="campo-professor" class="block text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B] mb-1.5">
+            Professor(a):
+          </label>
+          <input
+            id="campo-professor"
+            type="text"
+            placeholder="____________________"
+            class="w-full rounded-xl border border-slate-300 focus:border-[#086623] focus:ring-2 focus:ring-[#39D353]/40 px-4 py-2.5 text-sm text-slate-900 outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="campo-instituicao" class="block text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B] mb-1.5">
+            Instituição:
+          </label>
+          <input
+            id="campo-instituicao"
+            type="text"
+            placeholder="_____________________________________________"
+            class="w-full rounded-xl border border-slate-300 focus:border-[#086623] focus:ring-2 focus:ring-[#39D353]/40 px-4 py-2.5 text-sm text-slate-900 outline-none"
+          />
+        </div>
+
+        <div class="md:col-span-2 sm:max-w-xs">
+          <label for="campo-data" class="block text-xs font-extrabold uppercase tracking-wider text-[#0A2D6B] mb-1.5">
+            Data:
+          </label>
+          <input
+            id="campo-data"
+            type="text"
+            placeholder="____ / ____ / ______"
+            class="w-full rounded-xl border border-slate-300 focus:border-[#086623] focus:ring-2 focus:ring-[#39D353]/40 px-4 py-2.5 text-sm text-slate-900 outline-none"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé -->
+  <footer class="bg-[#041426] text-white border-t border-white/10">
+    <div class="h-1.5 w-full bg-gradient-to-r from-[#086623] via-[#39D353] to-[#0A2D6B]"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="text-xs sm:text-sm">
+        <span class="font-extrabold text-white">EcoTech Solutions</span>
+        <span class="text-slate-400 mx-2">|</span>
+        <span class="italic text-[#39D353]">“Inovação que impulsiona um futuro sustentável.”</span>
+      </div>
+      <div class="text-xs text-[#E0E0E0]">
+        Projeto Integrador — Criação de empresa fictícia (fins acadêmicos)
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const botoesFiltro = document.querySelectorAll('[data-valor-filtro]');
+    const cardsValor = document.querySelectorAll('#grid-valores .card-interativo');
+
+    botoesFiltro.forEach((botao) => {
+      botao.addEventListener('click', () => {
+        const filtro = botao.getAttribute('data-valor-filtro');
+
+        botoesFiltro.forEach((b) => b.classList.remove('ativo'));
+        botao.classList.add('ativo');
+
+        cardsValor.forEach((card) => {
+          const eixo = card.getAttribute('data-eixo');
+          const corresponde = filtro === 'todos' || eixo === filtro;
+          card.style.display = corresponde ? '' : 'none';
+          card.classList.remove('ativo');
+        });
+      });
+    });
+
+    function destacarCard(card) {
+      const jaAtivo = card.classList.contains('ativo');
+      cardsValor.forEach((c) => c.classList.remove('ativo'));
+      if (!jaAtivo) {
+        card.classList.add('ativo');
+      }
+    }
+
+    function limparCamposAcademicos() {
+      ['campo-aluno', 'campo-turma', 'campo-professor', 'campo-instituicao', 'campo-data'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+    }
+  </script>
+</body>
+</html>
